@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindnetik Smart DSCC</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident civic-tech showcase for city leadership
+   IDEA the city's transit map: 40 products as stations on six lines that meet at the Command Centre
+   PICTURE a live metro-style map, each station opens its product; the rollout is drawn as one more line
+   COLOUR Mindnetik brand: deep indigo ground, white panels, the logo's blue-to-violet gradient as accent, six bright line colours
+   TYPE Anek Bangla display + Hind Siliguri text (both carry Bangla and Latin)
+   LAYOUT title and AI ask bar across the top of a full-bleed green band, the map beneath; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130e);--ink:light-dark(#0c1a14,#e8f1ec);--mute:light-dark(#4d5f57,#9fb3aa);--line:light-dark(#dfe7e3,#1d3329);--card:light-dark(#ffffff,#0d1e17);--soft:light-dark(#f1f6f3,#0b1a14);--g:light-dark(#1b1446,#0d0a26);--g2:light-dark(#2a2070,#17123f);--red:#8b2cf5;--grad:linear-gradient(90deg,#5a55f4,#aa27fd);--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid currentColor;background:none;color:inherit;font-weight:600}
+.btn.solid{background:var(--grad);border:0;color:#fff;padding:11px 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--g);color:var(--on);border-bottom:1px solid color-mix(in srgb,#fff 14%,transparent)}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;margin-right:auto;text-decoration:none}
+.logo img{display:block;height:40px;width:auto}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.nav nav a{text-decoration:none;font-weight:500;opacity:.88;padding:6px 0}
+.nav nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:600px){.nav .wrap{flex-wrap:nowrap;padding-block:6px;gap:12px}.logo img{height:32px}.nav nav{flex-wrap:nowrap;gap:14px}.nav nav a{white-space:nowrap;padding:10px 0;font-size:15px}.nav nav a.wide{display:none}html{scroll-padding-top:56px}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Mindnetik home"><img src="assets/logo-white.svg" alt="Mindnetik" width="70" height="37"></a>
+  <nav aria-label="Sections"><a class="wide" href="#portfolio">Portfolio</a><a href="#catalogue">Catalogue</a><a href="#priorities">Priorities</a><a class="wide" href="#approach">Approach</a><a href="#ask">Ask AI</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--g);color:var(--on);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hero h1{font-size:clamp(34px,4.4vw,54px);font-weight:700}
+.hero .sub{color:#d8d5f6;font-size:17px;margin-top:14px;max-width:56ch}
+.askbar{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px -14px #000a}
+.askbar input{flex:1;border:0;background:none;font:inherit;font-size:16px;padding:8px 14px;color:#0c1a14;min-height:44px}
+.askbar input:focus{outline:none}
+.askbar:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.hint{font-size:14px;color:#d0ccf2;margin-top:10px}
+.mapfig{position:relative;height:clamp(420px,52vw,560px);margin-top:28px}
+.mapfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.mapfig svg text{font-family:"Anek Bangla",sans-serif}
+.st{cursor:pointer}
+.st circle{transition:r .15s}
+.st:hover circle.o,.st:focus circle.o{r:17}
+.pulse{animation:pulse 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(2.4)}}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#0c1a14;border-radius:10px;padding:8px 12px;font-size:14px;max-width:240px;box-shadow:0 8px 24px -8px #0008;opacity:0;transition:opacity .12s;z-index:3}
+.tip b{display:block;font-family:"Anek Bangla",sans-serif;font-size:16px;line-height:1.2}
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;padding:18px 0 30px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,#fff 30%,transparent);background:color-mix(in srgb,#000 14%,transparent);color:#fff;font-size:15px;font-weight:500}
+.chip i{width:14px;height:14px;border-radius:50%;flex:none}
+.chip:hover{background:color-mix(in srgb,#000 30%,transparent)}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mapfig{height:380px;margin-top:18px}.legend{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.chip{flex:none;white-space:nowrap}.hero .sub{font-size:16px}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>40 smart municipal solutions for Dhaka South City Corporation</h1>
+        <p class="sub">A proposed portfolio of software, AI, data, GIS and connected technology, mapped like a city network. Every line is a portfolio area; every station is a product. Tap one to explore it.</p>
+      </div>
+      <div>
+        <form class="askbar" id="heroAsk"><input id="heroQ" placeholder="e.g. fix waterlogging" aria-label="Ask the AI about the portfolio"><button class="btn solid" type="submit">Ask AI</button></form>
+        <p class="hint">The AI assistant answers in English or বাংলা, from this catalogue only.</p>
+      </div>
+    </div>
+    <div class="mapfig" id="mapfig"><svg id="map" role="img" aria-label="Network map of the 40 products in six portfolio lines"></svg><div class="tip" id="tip"></div></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<style>
+.port{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px 64px;align-items:start}
+.port .lead+.lead{margin-top:14px}
+.note{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:15px;color:var(--mute);border:1px solid var(--line)}
+.rows{display:grid;gap:4px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:14px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;text-align:left;width:100%}
+.arow:hover{background:var(--soft)}
+.arow h3{font-size:19px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;grid-column:1/-1}
+.dots i{width:16px;height:16px;border-radius:50%}
+.cnt{font-family:"Anek Bangla",sans-serif;font-size:28px;font-weight:700;white-space:nowrap}
+@media(max-width:820px){.port{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.arow{padding:12px 2px}.arow h3{font-size:17px}.cnt{font-size:24px}.dots i{width:13px;height:13px}}
+</style>
+<section class="band" id="portfolio"><div class="wrap port">
+  <div>
+    <h2>Six portfolio areas, one connected city platform</h2>
+    <p class="lead" style="margin-top:18px">The catalogue spans executive intelligence, revenue, engineering, waste and environment, citizen services and specialised municipal functions. Each product can stand alone, but the value grows as they share data through a common command layer.</p>
+    <p class="lead">The recommended path starts with discovery and a technical assessment, maps existing systems and workflows, finds integration opportunities, and selects a small number of measurable pilots.</p>
+    <p class="note">These are proposed opportunities, not claims that DSCC has requested, approved or currently lacks these systems. Any deployment would align with DSCC requirements, applicable laws, government procurement rules, data-protection requirements and existing national platforms.</p>
+  </div>
+  <div class="rows" id="arows"></div>
+</div></section>
+
+<style>
+.cat{background:var(--soft);border-block:1px solid var(--line)}
+.cathead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:48px;width:min(380px,100%)}
+.search input{border:0;background:none;font:inherit;font-size:16px;color:var(--ink);flex:1;min-height:44px}
+.search input:focus{outline:none}
+.search:focus-within{border-color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.f{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.f i{width:12px;height:12px;border-radius:50%}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--c)}
+.card .hd{display:flex;align-items:center;gap:12px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;border:4px solid var(--c);display:grid;place-items:center;font-family:"Anek Bangla",sans-serif;font-weight:700;font-size:15px;background:var(--card)}
+.card p{font-size:15px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.tag.ai{background:var(--grad);color:#fff;border-color:transparent}
+.tag.pr{background:var(--red);color:#fff;border-color:var(--red)}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+.count{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:18px -16px 18px;padding:2px 16px}.f{flex:none;white-space:nowrap}.grid{gap:10px}.card{padding:14px;gap:6px;flex-direction:row;flex-wrap:wrap;align-items:flex-start}.card .hd{width:100%}.num{width:34px;height:34px;font-size:14px}.card h3{font-size:18px}.card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-left:46px;font-size:14.5px}.card .tags{padding-left:46px;padding-top:0}.card .tag.area{display:none}.card p,.card .tags{width:100%}.search{width:100%}#more .btn{width:100%}#more{min-height:1px}}
+</style>
+<section class="band cat" id="catalogue"><div class="wrap">
+  <div class="cathead">
+    <div><h2>Product catalogue</h2><p class="count" id="count" style="margin-top:8px"></p></div>
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search products, e.g. tax, drains, GPS" aria-label="Search products"></label>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div id="more" style="text-align:center;margin-top:18px"></div>
+</div></section>
+
+<style>
+.prio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rank{grid-row:span 2;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Anek Bangla",sans-serif;font-weight:700;font-size:20px}
+.plist button{all:unset;cursor:pointer;font-family:"Anek Bangla",sans-serif;font-weight:600;font-size:20px;line-height:1.2}
+.plist button:hover{text-decoration:underline;text-underline-offset:4px}
+.plist button:focus-visible{outline:3px solid var(--red)}
+.plist p{color:var(--mute);font-size:15.5px}
+@media(max-width:820px){.prio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="priorities"><div class="wrap prio">
+  <div>
+    <h2>Eight products to discuss first</h2>
+    <p class="lead" style="margin-top:18px">A suggested starting point for the conversation with DSCC leadership. Final selection should follow a discovery exercise and verification of existing systems.</p>
+    <p class="note">Ask the AI to build a pilot plan from this list, for example “Suggest a 6-month pilot with three products”.</p>
+  </div>
+  <ol class="plist" id="plist"></ol>
+</div></section>
+
+<style>
+.appr{background:var(--g);color:var(--on)}
+.appr .lead{color:#d8d5f6}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:8px;border-radius:8px;background:var(--grad)}
+.stop{position:relative}
+.stop .dot{width:52px;height:52px;border-radius:50%;background:#fff;border:8px solid var(--red);display:grid;place-items:center;color:#0c1a14;font-family:"Anek Bangla",sans-serif;font-weight:800;font-size:17px;margin-bottom:16px}
+.stop h3{font-size:21px;margin-bottom:8px}
+.stop p{color:#d8d5f6;font-size:15.5px}
+@media(max-width:860px){.route{grid-template-columns:minmax(0,1fr);gap:22px}.route::before{left:22px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stop{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 18px}.stop .dot{grid-row:span 2;margin:0}}
+</style>
+<section class="band appr" id="approach"><div class="wrap">
+  <h2>From first conversation to citywide scale</h2>
+  <p class="lead" style="margin-top:16px">Five stops on the engagement line. Each one ends with a decision DSCC controls.</p>
+  <div class="route">
+    <div class="stop"><div class="dot">A</div><h3>Leadership discussion</h3><p>Understand DSCC's strategic priorities, operational pain points and desired outcomes.</p></div>
+    <div class="stop"><div class="dot">B</div><h3>Discovery and system assessment</h3><p>Review existing applications, data sources, workflows, infrastructure, contracts and integration constraints.</p></div>
+    <div class="stop"><div class="dot">C</div><h3>Opportunity selection</h3><p>Agree one to three pilot use cases with clear owners, scope, success measures and data requirements.</p></div>
+    <div class="stop"><div class="dot">D</div><h3>Prototype and pilot</h3><p>Demonstrate with approved data, label synthetic demonstration data clearly, and validate results with DSCC teams.</p></div>
+    <div class="stop"><div class="dot">E</div><h3>Scale and support</h3><p>Subject to approvals and procurement, expand successful pilots with training, documentation, security controls and a defined support arrangement.</p></div>
+  </div>
+</div></section>
+
+<style>
+.cons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:0 40px;margin-top:28px}
+.cons div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.cons svg{margin-top:3px}
+.cons b{display:block;font-family:"Anek Bangla",sans-serif;font-size:18px;font-weight:600;line-height:1.25}
+.cons p{color:var(--mute);font-size:15.5px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Built responsibly for a public institution</h2>
+  <div class="cons" id="cons"></div>
+</div></section>
+
+<style>
+.askw{background:var(--soft);border-top:1px solid var(--line)}
+.askgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 56px;align-items:start}
+.sugs{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.sug{text-align:left;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15.5px}
+.sug:hover{border-color:var(--red)}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;height:min(620px,80svh);overflow:hidden}
+.chat .bar{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--g);color:#fff;font-family:"Anek Bangla",sans-serif;font-weight:600;font-size:18px}
+.chat .bar img{flex:none}
+.chat .bar small{margin-left:auto;font-family:"Hind Siliguri",sans-serif;font-weight:400;font-size:13px;opacity:.85}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:88%;padding:10px 14px;border-radius:16px;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:var(--soft);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.a.thinking{color:var(--mute)}
+.pref{display:inline-flex;align-items:center;gap:4px;margin:0 2px;padding:0 8px;border-radius:999px;border:1.5px solid var(--c,#6a48f7);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;line-height:1.6;cursor:pointer}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat textarea{flex:1;resize:none;font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;max-height:140px}
+.chat textarea:focus{outline:none;border-color:var(--red)}
+.disc{font-size:13px;color:var(--mute);padding:0 16px 12px}
+@media(max-width:860px){.askgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band askw" id="ask"><div class="wrap askgrid">
+  <div>
+    <h2>Ask the portfolio</h2>
+    <p class="lead" style="margin-top:16px">Describe a city problem in your own words. The assistant matches it to products in this catalogue, explains how they connect, and can sketch a pilot. Product numbers in answers open the product.</p>
+    <div class="sugs" id="sugs"></div>
+  </div>
+  <div class="chat">
+    <div class="bar"><img src="assets/mark.svg" alt="" width="30" height="27">Mindnetik AI<small id="aistate">Connecting…</small></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <form id="chatf"><textarea id="ci" rows="1" placeholder="Type a question in English or বাংলা" aria-label="Your question"></textarea><button class="btn solid" type="submit">Send</button></form>
+    <p class="disc">AI answers are decision support drafted from this catalogue. Verify before acting.</p>
+  </div>
+</div></section>
+
+<style>
+.cta{background:var(--g);color:var(--on)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.cta p.big{font-family:"Anek Bangla",sans-serif;font-size:clamp(24px,2.8vw,34px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.cta .acts{display:flex;flex-wrap:wrap;gap:12px}
+footer{background:#0a0820;color:#bcd3c7;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+footer b{color:#fff;font-family:"Anek Bangla",sans-serif;font-size:18px}
+@media(max-width:760px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cta"><div class="wrap">
+  <p class="big">Mindnetik aims to work with Dhaka South City Corporation as a technology and digital transformation partner: assessing existing systems, connecting fragmented workflows, introducing practical AI and automation, and delivering secure, measurable improvements in municipal operations and citizen services.</p>
+  <div class="acts"><a class="btn solid" href="#ask" style="text-decoration:none;display:inline-flex;align-items:center">Ask the AI</a><a class="btn" href="#priorities" style="text-decoration:none;display:inline-flex;align-items:center">See first priorities</a></div>
+</div></section>
+<footer class="band" style="padding-block:32px"><div class="wrap">
+  <div><img src="assets/logo-white.svg" alt="Mindnetik" width="120" height="64" style="display:block"><p style="margin-top:10px">Smart Municipal Technology Portfolio, prepared for Dhaka South City Corporation.</p></div>
+  <p style="max-width:52ch">Products listed are proposed opportunities for discussion. All engagements follow applicable government procurement, financial, cybersecurity and data governance requirements.</p>
+</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--bg);color:var(--ink);z-index:41;transform:translateX(100%);transition:transform .25s;overflow-y:auto;box-shadow:-20px 0 40px -20px #0008}
+.dr.on{transform:none}
+.dr .dh{background:var(--c);color:#fff;padding:22px 24px 26px;position:relative}
+.dr .dh .ar{font-size:14px;font-weight:600;opacity:.92}
+.dr .dh h3{font-size:clamp(26px,4vw,34px);font-weight:700;margin-top:6px;padding-right:44px}
+.dr .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#0003;color:#fff;font-size:24px;line-height:1}
+.dr .db{padding:22px 24px 40px;display:grid;gap:20px}
+.dr .desc{font-size:18px}
+.dr h4{margin:0 0 8px;font-family:"Anek Bangla",sans-serif;font-size:17px;font-weight:600}
+.brief{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--soft)}
+.brief ul{margin:6px 0 0;padding-left:20px}
+.brief .sec{margin-top:12px}
+.brief .sec:first-child{margin-top:0}
+.brief small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.navp{display:flex;justify-content:space-between;gap:10px}
+.navp .btn{border-color:var(--line)}
+</style>
+<style>
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:8px 20px 8px 10px;border-radius:999px;background:var(--grad);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 28px -10px #2a0d6acc;transition:opacity .2s,transform .2s}
+.fab img{width:34px;height:30px;background:#fff;border-radius:50%;padding:4px}
+.fab.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+</style>
+<a class="fab hide" id="fab" href="#ask"><img src="assets/mark.svg" alt="">Ask AI</a>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dtitle"></aside>
+
+<script>
+{
+const AREAS=[
+ {n:"City intelligence & executive management",s:"City intelligence",c:"#4ea8ff",a:-90},
+ {n:"Revenue generation & financial management",s:"Revenue & finance",c:"#ffc233",a:-150},
+ {n:"Infrastructure & engineering management",s:"Infrastructure",c:"#ff7a45",a:-30},
+ {n:"Waste management & environmental technology",s:"Waste & environment",c:"#b5e655",a:90},
+ {n:"Citizen services & public engagement",s:"Citizen services",c:"#ff4d5e",a:150},
+ {n:"Specialised municipal solutions",s:"Specialised solutions",c:"#3ee0c8",a:30}];
+const P=[
+[0,"Smart City Command Centre","A central operations view combining selected data from departments, field teams, service systems and city infrastructure to support situational awareness."],
+[0,"Executive Intelligence Dashboard","A leadership dashboard showing agreed indicators such as revenue, complaints, project progress, service delivery and departmental performance."],
+[0,"AI Decision Support System","Analyses available operational data to identify trends, anomalies, emerging risks and potential actions for human review."],
+[0,"Municipal Digital Twin","A map-based or 3D representation of selected municipal assets and infrastructure, linked to relevant asset and maintenance information."],
+[0,"Department Performance System","Tracks departmental targets, key performance indicators, service-level commitments and periodic progress reports."],
+[1,"Smart Holding Tax Management","Supports holding records, assessment workflows, billing, payment status, arrears tracking and collection reporting."],
+[1,"Trade Licence Management","Manages applications, renewals, verification, fee calculation, licence records and status notifications, subject to DSCC's legal mandate and existing systems."],
+[1,"Revenue Intelligence System","Provides analysis of collection trends, outstanding dues, geographic revenue patterns and potential gaps in recorded collections."],
+[1,"Property & Rental Management","Maintains records of corporation-owned properties, tenants, leases, rental schedules, payments and contract expiry dates."],
+[1,"Digital Market Management","Supports market and shop inventories, allocations, occupancy, rent, agreements, renewals and market-level revenue reporting."],
+[1,"Government Fee Collection Gateway","Connects approved payment channels and provides transaction reconciliation, receipts and payment-status reporting."],
+[1,"Automated Billing & Receivables","Generates bills and reminders, monitors outstanding balances and supports follow-up workflows and receivables reports."],
+[2,"Road Asset Management","Maintains a georeferenced inventory of roads, footpaths and related assets, including condition, ownership, inspection and maintenance history."],
+[2,"AI Road Damage Detection","Uses image or video analysis from authorised surveys to flag possible potholes, cracks and surface damage for verification by engineering staff."],
+[2,"Drainage Management System","Maps drains and related infrastructure, schedules inspections and cleaning, and records maintenance activities and reported blockages."],
+[2,"Waterlogging Risk & Monitoring System","Combines historical incident data, drainage information, rainfall and optional sensor feeds to map and monitor waterlogging risk."],
+[2,"Construction Project Monitoring","Tracks project milestones, contractor submissions, site updates, progress evidence, variations, budgets and completion status."],
+[2,"Streetlight Management","Maintains streetlight asset records and supports fault reporting, work-order assignment, repair tracking and performance reporting."],
+[2,"GIS Infrastructure Mapping","Provides a geographic information system for viewing and managing municipal assets, service locations, work orders and ward-level information."],
+[3,"Smart Waste Collection","Plans and monitors collection schedules, service coverage, missed collections, field activities and ward-level performance."],
+[3,"Fleet & Vehicle Tracking","Uses approved GPS devices or mobile tracking to monitor municipal vehicles, routes, utilisation and operational exceptions."],
+[3,"Smart Bin Monitoring","Uses optional IoT sensors to estimate bin fill levels and support collection prioritisation and maintenance."],
+[3,"Waste Contractor Management","Tracks contractor assignments, service-level measures, attendance evidence, route completion, complaints and contract performance."],
+[3,"Environmental Monitoring","Aggregates available air-quality, noise, temperature and other environmental readings for mapping, alerts and trend analysis."],
+[4,"DSCC Citizen Super App","A mobile-first entry point for selected municipal services, payments, applications, notifications and service information."],
+[4,"AI Citizen Assistant","A Bangla- and English-language assistant that answers approved service questions and guides citizens to the correct process or channel."],
+[4,"Public Complaint Management","Receives complaints with category, location and optional photographs; routes cases to responsible teams and tracks resolution and escalation."],
+[4,"Public Consultation Platform","Collects citizen feedback, surveys and comments on selected plans, projects and service improvements."],
+[4,"Digital Certificate & Application Tracking","Allows applicants to submit or track eligible applications and receive updates, subject to statutory responsibilities and integration arrangements."],
+[4,"Emergency Reporting System","Provides a structured channel to report selected incidents and share location information with authorised response teams."],
+[5,"Digital Graveyard Management","Maintains burial records, plot or grave location information, allocation records and authorised search facilities."],
+[5,"HR & Workforce Management","Supports employee records, attendance, leave, shift planning, payroll inputs and workforce reporting."],
+[5,"Procurement & Tender Management","Tracks procurement plans, tender documents, vendor records, evaluation workflows, approvals and contract milestones; can integrate with official e-GP processes where permitted."],
+[5,"Legal Case Management","Organises case records, legal documents, hearing dates, assigned counsel, deadlines and status reporting."],
+[5,"Public Health & Mosquito Control","Maps reported hotspots, plans field operations, tracks fogging activities and inventory, and measures coverage and follow-up."],
+[5,"Smart Parking Management","Supports parking locations, capacity, operator records, digital tickets or payments, occupancy and revenue reporting."],
+[5,"Building & Construction Permit Tracking","Tracks applications, required documents, inspection schedules and workflow status within DSCC's applicable jurisdiction and authority."],
+[5,"AI Document & File Management","Uses OCR and document classification to digitise records, enable Bangla and English search, track files and support retrieval with access controls."],
+[5,"Disaster & Emergency Management","Maps incidents and resources, coordinates response tasks, tracks status and provides operational summaries during emergencies."],
+[5,"Public Facility Booking System","Manages bookings, availability, fees, approvals and maintenance schedules for eligible public facilities such as community centres and auditoriums."]
+].map((r,i)=>({id:i+1,ar:r[0],name:r[1],desc:r[2]}));
+const PRIO=[[2,"Executive Intelligence Dashboard","Gives senior leadership a consolidated view of agreed operational indicators."],[8,"Revenue Intelligence System","Supports analysis of collections, outstanding dues and revenue trends."],[27,"Public Complaint Management","Improves complaint routing, accountability, escalation and resolution visibility."],[20,"Smart Waste Collection","Creates measurable operational visibility across routes, schedules and service coverage."],[38,"AI Document & File Management","Can reduce manual searching and improve access to digitised records."],[13,"Road & Drainage Asset Monitoring","Supports asset inventories, inspections, maintenance planning and issue tracking.",15],[9,"Property & Rental Management","Improves visibility over municipal properties, leases, rent and contract dates."],[25,"Citizen Super App","Offers a unified access point for selected citizen-facing services."]];
+const prioOf={};PRIO.forEach((p,i)=>{prioOf[p[0]]=i+1;if(p[3])prioOf[p[3]]=i+1});
+const isAI=p=>/\bAI\b/.test(p.name);
+const CONS=[["Integrate before replacing","Validate which systems DSCC already operates. Where suitable, prioritise integration, modernisation and usability improvements."],["Respect legal mandates","Confirm DSCC's legal authority and the responsible agency for each service, especially registration, permits, emergency response and public health."],["Bangla, English and mobile-first","Design for both languages, accessibility, low-bandwidth use and mobile-first field workflows."],["Secure by design","Role-based access, audit trails, encryption, backup and recovery, secure integrations and data-retention policies."],["AI supports, officials decide","AI outputs are decision support. Human officials verify consequential classifications, recommendations and actions."],["A measurable business case","Total cost of ownership covering implementation, hosting, licences, support, training and upgrades."],["Procurement and governance","Every engagement follows government procurement, financial, cybersecurity and data governance requirements."]];
+const SUGS=["Which products would help increase holding tax collection?","What could reduce waterlogging during the monsoon?","Suggest a 6-month pilot using three products from the priority list","নাগরিক অভিযোগ দ্রুত সমাধানে কোন সমাধানগুলো কাজে লাগবে?","How do the waste products work together?"];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=p=>AREAS[p.ar].c;
+
+/* ---------- map ---------- */
+const svg=$("#map"),fig=$("#mapfig"),tip=$("#tip");
+let hiArea=-1;
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight,small=W<560;
+  const cx=W/2,cy=H/2,rx=W/2-(small?22:44),ry=H/2-(small?22:30);
+  const R=small?12:14;
+  const dir=d=>[Math.cos(d*Math.PI/180),Math.sin(d*Math.PI/180)];
+  let s='<defs><pattern id="gr" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity=".07"/></pattern></defs><rect width="100%" height="100%" fill="url(#gr)"/>';
+  s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx*.55}" ry="${ry*.55}" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2"/><ellipse cx="${cx}" cy="${cy}" rx="${rx*.98}" ry="${ry*.98}" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="2" stroke-dasharray="4 8"/>`;
+  let st='';
+  AREAS.forEach((A,ai)=>{
+    const a=A.a,bend=ai%2?24:-24;
+    const d0=dir(a),d1=dir(a+bend);
+    const u=[[.13*d0[0],.13*d0[1]],[.55*d0[0],.55*d0[1]]];u.push([u[1][0]+.42*d1[0],u[1][1]+.42*d1[1]]);
+    const px=u.map(q=>[cx+q[0]*rx,cy+q[1]*ry]);
+    const items=P.filter(p=>p.ar===ai&&p.id!==1);
+    const L1=Math.hypot(px[1][0]-px[0][0],px[1][1]-px[0][1]),L2=Math.hypot(px[2][0]-px[1][0],px[2][1]-px[1][1]);
+    const dim=hiArea>=0&&hiArea!==ai?' opacity=".25"':'';
+    s+=`<g${dim}><polyline points="${cx},${cy} ${px.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${A.c}" stroke-width="${small?6:9}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    items.forEach((p,k)=>{
+      const t=(k+1)/items.length*(L1+L2);
+      let x,y;
+      if(t<=L1){x=px[0][0]+(px[1][0]-px[0][0])*t/L1;y=px[0][1]+(px[1][1]-px[0][1])*t/L1}
+      else{const f=(t-L1)/L2;x=px[1][0]+(px[2][0]-px[1][0])*f;y=px[1][1]+(px[2][1]-px[1][1])*f}
+      st+=`<g class="st" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"${dim}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="22" fill="transparent"/><circle class="o" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R}" fill="#fff" stroke="${A.c}" stroke-width="${small?4:5}"/>${small?'':`<text x="${x.toFixed(1)}" y="${(y+4.6).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#0c1a14">${p.id}</text>`}${prioOf[p.id]?`<circle cx="${(x+R*.8).toFixed(1)}" cy="${(y-R*.8).toFixed(1)}" r="${small?3.5:5}" fill="#e040fb" stroke="#fff" stroke-width="1.5"/>`:''}</g>`;
+    });
+  });
+  const HR=small?22:32;
+  st+=`<circle class="pulse" cx="${cx}" cy="${cy}" r="${HR}" fill="none" stroke="#fff" stroke-width="3"/><g class="st" data-id="1" tabindex="0" role="button" aria-label="Smart City Command Centre"><circle class="o" cx="${cx}" cy="${cy}" r="${HR}" fill="#fff" stroke="#4ea8ff" stroke-width="7"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="${small?15:19}" font-weight="800" fill="#0c1a14">1</text></g>`;
+  if(!small)st+=`<text x="${cx}" y="${cy+HR+24}" text-anchor="middle" font-size="15" font-weight="600" fill="#fff" style="paint-order:stroke;stroke:#1b1446;stroke-width:5px">Command Centre</text>`;
+  svg.innerHTML=s+st;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const showTip=(g)=>{const p=P[g.dataset.id-1],b=g.getBoundingClientRect(),f=fig.getBoundingClientRect();
+  tip.innerHTML=`<b>${p.id}. ${esc(p.name)}</b>${esc(AREAS[p.ar].s)}${prioOf[p.id]?' · Priority '+prioOf[p.id]:''}`;
+  let x=b.left-f.left+b.width/2-120,y=b.top-f.top-tip.offsetHeight-10;
+  x=Math.max(4,Math.min(x,f.width-244));if(y<4)y=b.bottom-f.top+10;
+  tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1};
+svg.addEventListener('mouseover',e=>{const g=e.target.closest('.st');if(g)showTip(g)});
+svg.addEventListener('mouseout',e=>{if(e.target.closest('.st'))tip.style.opacity=0});
+svg.addEventListener('click',e=>{const g=e.target.closest('.st');if(g)openP(+g.dataset.id)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.st');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openP(+g.dataset.id)}});
+svg.addEventListener('focusin',e=>{const g=e.target.closest('.st');if(g)showTip(g)});
+svg.addEventListener('focusout',()=>tip.style.opacity=0);
+
+$("#legend").innerHTML=AREAS.map((A,i)=>`<button class="chip" data-a="${i}"><i style="background:${A.c}"></i>${esc(A.s)} · ${P.filter(p=>p.ar===i).length}</button>`).join('')+`<span class="chip" style="background:none;border-style:dashed"><i style="background:#e040fb;width:10px;height:10px"></i>First-stage priority</span>`;
+$("#legend").addEventListener('mouseover',e=>{const b=e.target.closest('[data-a]');if(b&&hiArea!==+b.dataset.a){hiArea=+b.dataset.a;draw()}});
+$("#legend").addEventListener('mouseleave',()=>{hiArea=-1;draw()});
+$("#legend").addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)goArea(+b.dataset.a)});
+
+/* ---------- portfolio rows ---------- */
+$("#arows").innerHTML=AREAS.map((A,i)=>{const n=P.filter(p=>p.ar===i);return `<button class="arow" data-a="${i}"><h3>${esc(A.n)}</h3><span class="cnt">${n.length}</span><span class="dots">${n.map(p=>`<i style="background:${A.c}" title="${esc(p.name)}"></i>`).join('')}</span></button>`}).join('');
+$("#arows").addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)goArea(+b.dataset.a)});
+
+/* ---------- catalogue ---------- */
+let fA=-1,lim=10;const narrow=matchMedia("(max-width:600px)");
+const renderF=()=>{$("#filters").innerHTML=`<button class="f" data-a="-1" aria-pressed="${fA<0}">All 40</button>`+`<button class="f" data-a="ai" aria-pressed="${fA==='ai'}"><i style="background:var(--grad)"></i>AI-powered</button>`+`<button class="f" data-a="pr" aria-pressed="${fA==='pr'}"><i style="background:#e040fb"></i>Priorities</button>`+AREAS.map((A,i)=>`<button class="f" data-a="${i}" aria-pressed="${fA===i}"><i style="background:${A.c}"></i>${esc(A.s)}</button>`).join('')};
+const words=s=>s.toLowerCase().split(/[^a-z0-9ঀ-৿]+/).filter(w=>w.length>1);
+const renderG=()=>{const q=$("#q").value.trim().toLowerCase();
+  const list=P.filter(p=>(fA<0||fA===p.ar||(fA==='ai'&&isAI(p))||(fA==='pr'&&prioOf[p.id]))&&(!q||(p.name+' '+p.desc+' '+AREAS[p.ar].n).toLowerCase().includes(q)));
+  $("#count").textContent=`Showing ${list.length} of 40 proposed products`;
+  const shown=narrow.matches?list.slice(0,lim):list;
+  $("#more").innerHTML=shown.length<list.length?`<button class="btn" id="morebtn" style="border-color:var(--line)">Show ${Math.min(10,list.length-shown.length)} more (${list.length-shown.length} left)</button>`:'';
+  $("#grid").innerHTML=list.length?shown.map(p=>`<button class="card" data-id="${p.id}" style="--c:${col(p)}"><span class="hd"><span class="num">${p.id}</span><h3>${esc(p.name)}</h3></span><p>${esc(p.desc)}</p><span class="tags"><span class="tag area">${esc(AREAS[p.ar].s)}</span>${isAI(p)?'<span class="tag ai">AI</span>':''}${prioOf[p.id]?`<span class="tag pr">Priority ${prioOf[p.id]}</span>`:''}</span></button>`).join(''):`<p class="empty">No product matches “${esc(q)}”. Try the AI assistant below, it understands plain-language problems.</p>`};
+const goArea=a=>{fA=a;lim=10;renderF();renderG();$("#catalogue").scrollIntoView()};
+renderF();renderG();
+$("#filters").addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=b.dataset.a;fA=isNaN(+v)?v:+v;lim=10;renderF();renderG()});
+$("#q").addEventListener('input',()=>{lim=10;renderG()});
+$("#more").addEventListener('click',e=>{if(e.target.closest('#morebtn')){lim+=10;renderG()}});
+narrow.addEventListener('change',renderG);
+$("#grid").addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openP(+b.dataset.id)});
+
+/* ---------- priorities & considerations ---------- */
+$("#plist").innerHTML=PRIO.map((p,i)=>`<li><span class="rank">${i+1}</span><button data-id="${p[0]}">${esc(p[1])}</button><p>${esc(p[2])}</p></li>`).join('');
+$("#plist").addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openP(+b.dataset.id)});
+$("#cons").innerHTML=CONS.map(c=>`<div><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#6a48f7"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>${esc(c[0])}</b><p>${esc(c[1])}</p></span></div>`).join('');
+
+/* ---------- AI ---------- */
+let sample=null,aiReady=false;
+const CAT=P.map(p=>`#${p.id} ${p.name} [${AREAS[p.ar].s}]${prioOf[p.id]?' (first-stage priority '+prioOf[p.id]+')':''}: ${p.desc}`).join('\n');
+const SYS=`You are Mindnetik AI, the assistant on Mindnetik's showcase website of a proposed Smart Municipal Technology Portfolio for Dhaka South City Corporation (DSCC). Answer ONLY from the catalogue below. Always cite products as [#n] using their numbers. Reply in the same language as the user (Bangla or English). Be concise: short paragraphs or short bullet lines starting with "- ", no markdown headings, no tables. These are proposed opportunities, not claims that DSCC lacks or approved these systems; recommend discovery and pilots first. AI outputs are decision support; officials decide. If asked something outside the catalogue (prices, timelines, client references), say Mindnetik would scope that in a discovery session; do not invent figures, clients or results.
+Recommended engagement: 1 leadership discussion, 2 discovery and system assessment, 3 select 1-3 pilots, 4 prototype and pilot with approved data, 5 scale and support.
+CATALOGUE:
+${CAT}`;
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[#(\d{1,2})\]/g,(m,n)=>P[n-1]?`<button class="pref" data-id="${n}" style="--c:${col(P[n-1])}">#${n} ${esc(P[n-1].name)}</button>`:m);
+const hist=[];
+const msgs=$("#msgs");
+const add=(cls,html)=>{const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+add('a',fmt("Hello. Ask me about any city challenge and I'll point you to the right products in the DSCC portfolio, for example [#16] for waterlogging or [#27] for complaints."));
+msgs.addEventListener('click',e=>{const b=e.target.closest('.pref');if(b)openP(+b.dataset.id)});
+const local=q=>{const syn={tax:'holding revenue',flood:'waterlogging drainage rainfall',rain:'waterlogging drainage',garbage:'waste bin collection',trash:'waste bin',complaint:'complaint',road:'road pothole',light:'streetlight',money:'revenue billing payment',pay:'payment gateway',file:'document',dengue:'mosquito',mosquito:'mosquito',traffic:'parking vehicle',staff:'hr workforce'};
+  let w=words(q);w=w.concat(...w.map(x=>(syn[x]||'').split(' ')));
+  return P.map(p=>{const t=words(p.name+' '+p.desc);return[p,w.filter(x=>x.length>2&&t.some(y=>y.startsWith(x))).length]}).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(r=>r[0])};
+let busy=false;
+const ask=async q=>{q=q.trim();if(!q||busy)return;busy=true;add('u',esc(q));
+  if(!aiReady){const r=local(q);add('a',r.length?fmt("The live AI isn't available in this view, but these products match your question:\n"+r.map(p=>`- [#${p.id}]`).join('\n')):"The live AI isn't available in this view. Try the catalogue search above.");busy=false;return}
+  const b=add('a thinking','Thinking…');
+  const convo=hist.slice(-8).map(h=>`${h.r==='u'?'User':'Assistant'}: ${h.t}`).join('\n');
+  try{const r=await sample(`${SYS}\n\n${convo?'CONVERSATION SO FAR:\n'+convo+'\n\n':''}User: ${q}\nAssistant:`,{cache:false,onText:({text})=>{b.classList.remove('thinking');b.textContent=text;msgs.scrollTop=msgs.scrollHeight}});
+    b.classList.remove('thinking');b.innerHTML=fmt(r.text);hist.push({r:'u',t:q},{r:'a',t:r.text})}
+  catch(e){b.classList.remove('thinking');if(e&&e.code==='not_granted'){aiReady=false;$("#aistate").textContent='Catalogue search mode'}
+    const r=local(q);b.innerHTML=fmt((e&&e.code==='rate_limited'?"The AI is busy, please try again in a minute.":"The AI couldn't answer just now.")+(r.length?"\nClosest matches:\n"+r.map(p=>`- [#${p.id}]`).join('\n'):''))}
+  msgs.scrollTop=msgs.scrollHeight;busy=false};
+$("#chatf").addEventListener('submit',e=>{e.preventDefault();const v=$("#ci").value;$("#ci").value='';ask(v)});
+$("#ci").addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$("#chatf").requestSubmit()}});
+$("#sugs").innerHTML=SUGS.map(s=>`<button class="sug">${esc(s)}</button>`).join('');
+$("#sugs").addEventListener('click',e=>{const b=e.target.closest('.sug');if(b)ask(b.textContent)});
+$("#heroAsk").addEventListener('submit',e=>{e.preventDefault();const v=$("#heroQ").value;$("#heroQ").value='';$("#ask").scrollIntoView();ask(v)});
+const cu=window.claude&&window.claude.use;
+if(cu){window.claude.use("sample").then(s=>{if(s){sample=s;aiReady=true;$("#aistate").textContent='Live · English / বাংলা'}else $("#aistate").textContent='Catalogue search mode'}).catch(()=>$("#aistate").textContent='Catalogue search mode')}else $("#aistate").textContent='Catalogue search mode';
+
+const fab=$("#fab"),vis={top:true,ask:false,more:false};
+const fabIO=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id]=e.isIntersecting);fab.classList.toggle('hide',vis.top||vis.ask||vis.more)});
+fabIO.observe($("#top"));fabIO.observe($("#ask"));fabIO.observe($("#more"));
+fab.addEventListener('click',()=>setTimeout(()=>$("#ci").focus({preventScroll:true}),400));
+/* ---------- product drawer ---------- */
+const dr=$("#dr"),ov=$("#ov");let cur=0,lastFocus=null;const briefs={};
+const briefHTML=b=>{const L=a=>Array.isArray(a)?`<ul>${a.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`:`<p>${fmt(a||'')}</p>`;
+  return `<div class="sec"><h4>The problem it addresses</h4>${L(b.problem)}</div><div class="sec"><h4>How it could work at DSCC</h4>${L(b.how)}</div><div class="sec"><h4>Pilot scope</h4>${L(b.pilot)}</div><div class="sec"><h4>Success measures</h4>${L(b.kpis)}</div><div class="sec"><h4>Connects with</h4>${L(b.connects)}</div><div class="sec"><h4>Questions for discovery</h4>${L(b.questions)}</div><small>AI-generated draft for discussion. Verify against DSCC's existing systems before use.</small>`};
+const openP=id=>{const p=P[id-1];if(!p)return;cur=id;if(!dr.classList.contains('on'))lastFocus=document.activeElement;
+  const rel=P.filter(x=>x.ar===p.ar&&x.id!==id);
+  const pr=PRIO.find(x=>x[0]===id||x[3]===id);
+  dr.style.setProperty('--c',({'#4ea8ff':'#1f5fbf','#ffc233':'#8a5a00','#ff7a45':'#c4461b','#b5e655':'#3f6a12','#ff4d5e':'#c8102e','#3ee0c8':'#0b7a6c'})[col(p)]);
+  dr.innerHTML=`<div class="dh"><p class="ar">Product ${p.id} · ${esc(AREAS[p.ar].n)}</p><h3 id="dtitle">${esc(p.name)}</h3><button class="x" aria-label="Close">×</button></div>
+  <div class="db"><p class="desc">${esc(p.desc)}</p>
+  <div class="tags">${isAI(p)?'<span class="tag ai">AI-powered</span>':''}${pr?`<span class="tag pr">First-stage priority ${PRIO.indexOf(pr)+1}</span>`:''}<span class="tag">${esc(AREAS[p.ar].s)}</span></div>
+  ${pr?`<div><h4>Why it is a priority</h4><p>${esc(pr[2])}</p></div>`:''}
+  <div><h4>AI pilot brief</h4><div id="bri">${briefs[id]?`<div class="brief">${briefHTML(briefs[id])}</div>`:aiReady?`<p style="color:var(--mute);font-size:15px;margin-bottom:10px">Draft a one-page pilot brief for this product: problem, scope, measures and discovery questions.</p><button class="btn solid" id="gen">Generate brief with AI</button>`:`<p style="color:var(--mute);font-size:15px">Open this page in Claude to generate an AI pilot brief.</p>`}</div></div>
+  <div><h4>Also on the ${esc(AREAS[p.ar].s)} line</h4><div class="rel">${rel.map(x=>`<button class="pref" data-id="${x.id}" style="--c:${col(x)}">#${x.id} ${esc(x.name)}</button>`).join('')}</div></div>
+  <div><button class="btn" id="askp" style="border-color:var(--line)">Ask AI about this product</button></div>
+  <div class="navp"><button class="btn" data-id="${id>1?id-1:40}">← Previous</button><button class="btn" data-id="${id<40?id+1:1}">Next →</button></div></div>`;
+  dr.classList.add('on');ov.classList.add('on');dr.scrollTop=0;dr.querySelector('.x').focus()};
+const closeP=()=>{dr.classList.remove('on');ov.classList.remove('on');if(lastFocus)lastFocus.focus()};
+ov.addEventListener('click',closeP);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))closeP()});
+dr.addEventListener('click',async e=>{
+  if(e.target.closest('.x'))return closeP();
+  const r=e.target.closest('[data-id]');if(r)return openP(+r.dataset.id);
+  if(e.target.closest('#askp')){const p=P[cur-1];closeP();$("#ask").scrollIntoView();return ask(`Tell me how ${p.name} [#${p.id}] would help DSCC and which other products it should connect with.`)}
+  if(e.target.closest('#gen')){const id=cur,p=P[id-1],box=$("#bri");box.innerHTML='<p style="color:var(--mute)">Drafting the brief…</p>';
+    const prompt=`${SYS}\n\nWrite a concise pilot brief for product #${p.id} ${p.name} for DSCC. Return ONLY JSON with keys: "problem" (1-2 sentences), "how" (array of 3 short bullets), "pilot" (array of 3 short bullets: scope such as a few wards or one department, data needed, team), "kpis" (array of 3-4 measurable indicators without invented baseline numbers), "connects" (array of 2-3 strings each citing a related product as [#n] with a few words why), "questions" (array of 3 discovery questions to ask DSCC). Plain English, no invented costs, clients or results.`;
+    try{let b;try{b=await sample.json(prompt,{modelTier:'default'})}catch(err){if(err&&err.code)throw err;const r=await sample(prompt);b=JSON.parse(r.text.replace(/^[^{]*/,'').replace(/[^}]*$/,''))}
+      briefs[id]=b;if(cur===id)box.innerHTML=`<div class="brief">${briefHTML(b)}</div>`}
+    catch(err){if(cur===id)box.innerHTML=`<p style="color:var(--mute)">${err&&err.code==='rate_limited'?'The AI is busy. Please try again in a minute.':'The brief could not be generated just now.'}</p><button class="btn solid" id="gen" style="margin-top:10px">Try again</button>`}}
+});
+}
+</script>
+</body>
+</html>
